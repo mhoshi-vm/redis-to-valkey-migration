@@ -1,0 +1,19 @@
+---
+apiVersion: data.tanzu.vmware.com/v1
+kind: RedisToValkeyMigration
+metadata:
+  name: redistovalkeymigration-sample
+  namespace: redis-to-valkey-migration
+spec:
+  redis:
+    host: my-redis-release-master
+    port: "6379"
+    redisPassword:
+      name: my-redis-release
+      key: redis-password
+  valkey:
+    name: valkey-migrate
+    type: Valkey
+    spec:
+      valkeyVersion: 
+        name: valkey-7.2.10
